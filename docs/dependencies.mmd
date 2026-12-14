@@ -1,0 +1,19 @@
+flowchart LR
+  A[A Event schema 3d] --> B[B Webhook ingestion 8d]
+  A --> C[C Idempotent store 6d]
+  A --> D[D Lateness rule v1 5d]
+  A --> E[E Notification service 7d]
+  E --> F[F Channel integrations 6d]
+  E --> G[G Consent and opt-out 4d]
+  B --> H[H Observability and SLOs 4d]
+  C --> H
+  B --> I[I Integration and load test 6d]
+  C --> I
+  D --> I
+  F --> I
+  G --> I
+  G --> J[J Legal and compliance review 5d]
+  H --> K[K Pilot at 1 percent 7d]
+  I --> K
+  J --> K
+  K --> L[L Ramp 10, 50, 100 percent 14d]

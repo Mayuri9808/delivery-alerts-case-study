@@ -1,0 +1,15 @@
+flowchart LR
+  C[Carrier tracking webhooks] -->|HTTPS POST, signed| G[Ingestion API]
+  G -->|verify signature, ack 200 fast| Q[(Event queue)]
+  Q --> P[Event processor]
+  P -->|dedupe by event_id| S[(Event store)]
+  P --> E[Lateness evaluator]
+  E -->|predicted late, new ETA| N[Notification service]
+  N --> R{Consent and preferences}
+  R -->|allowed| CH[Email / SMS / push providers]
+  R -->|opted out| X[Skip and log]
+  CH --> D[Delivery receipts]
+  D --> S
+  P -.->|repeated failure| DLQ[(Dead-letter queue)]
+  N -.->|provider error, retry with backoff| Q
+  S --> M[Metrics and SLO dashboards]

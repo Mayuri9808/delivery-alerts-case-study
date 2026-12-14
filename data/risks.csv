@@ -1,0 +1,9 @@
+id,risk,likelihood_1to5,impact_1to5,score,early_warning_signal,mitigation,owner
+R1,Carrier webhooks arrive late out of order or duplicated,5,3,15,Duplicate or stale-event rate rising in dashboards,Idempotent processing by event_id; compare event timestamps and ignore older ETA updates; replay from event store,Platform
+R2,False alarms: customers notified but order arrives on time,3,4,12,Notified-but-on-time rate above 10 percent,Conservative lateness rule in v1; require a 24 hour ETA slip before notifying; tune on pilot data,Data Science
+R3,Duplicate notifications annoy customers,3,4,12,Duplicate rate above 0.1 percent,Dedupe key of order_id + eta_version; send-once ledger; rollback trigger at 0.5 percent,Notifications
+R4,Opt-out and consent rules violated (email or SMS law),2,5,10,Complaint or unsubscribe spike; legal review not signed,Consent check before every send; legal review J gates the pilot; quiet hours,Legal
+R5,Email or SMS provider outage or throttling,3,3,9,Provider error rate above 5 percent,Retry with backoff; second provider failover for email; queue absorbs spikes,Notifications
+R6,Support contact volume rises instead of falling,2,4,8,Contacts per notified order above control,Include clear self-serve tracking link and new ETA; hold ramp if contacts are up 10 percent,Support lead
+R7,Carrier data too poor for a reliable lateness estimate,3,4,12,Many shipments with no scan events for 48 hours,Start with carriers that send rich events; fall back to no notification instead of a guess,Data Science
+R8,Schedule slip on the critical path (notifications and provider integrations),3,3,9,Task E or F late by more than 2 days,Weekly critical-path review; start provider sandbox access early; cut scope to email first,TPM

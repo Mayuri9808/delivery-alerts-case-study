@@ -1,0 +1,57 @@
+{
+  "info": {
+    "name": "Delivery alerts: carrier webhook (sample)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Fictional design exercise. Sends one sample carrier event to a mock endpoint. Default base_url is the public Postman Echo service, which just echoes your request back, so you can see headers and body. Send it twice with the same Idempotency-Key to see what a real service should dedupe."
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "https://postman-echo.com"
+    },
+    {
+      "key": "idem_key",
+      "value": "evt_01JEXAMPLE0001"
+    }
+  ],
+  "item": [
+    {
+      "name": "POST carrier event (idempotent)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{idem_key}}"
+          },
+          {
+            "key": "X-Signature",
+            "value": "sha256=REPLACE_WITH_HMAC_OF_BODY"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/post",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "post"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"schema_version\": \"1.0\",\n  \"event_id\": \"evt_01JEXAMPLE0001\",\n  \"event_type\": \"shipment.eta_changed\",\n  \"occurred_at\": \"2026-12-14T15:04:05Z\",\n  \"source\": \"carrier_webhook\",\n  \"carrier\": \"ExampleCarrier\",\n  \"tracking_number\": \"EX123456789\",\n  \"order_id\": \"ord_1001\",\n  \"shipment_id\": \"shp_5001\",\n  \"status\": \"in_transit\",\n  \"eta\": {\n    \"previous\": \"2026-12-16T18:00:00Z\",\n    \"current\": \"2026-12-19T18:00:00Z\",\n    \"reason_code\": \"WEATHER_DELAY\"\n  },\n  \"location\": {\n    \"city\": \"Memphis\",\n    \"region\": \"TN\",\n    \"country\": \"US\"\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    }
+  ]
+}

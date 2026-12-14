@@ -1,0 +1,13 @@
+id,task,days,earliest_start_day,earliest_finish_day,slack_days,critical
+A,Define event schema and contracts,3,0,3,0,YES
+B,Carrier webhook ingestion,8,3,11,5,
+C,Idempotent event store and dedupe,6,3,9,7,
+D,Lateness prediction rule v1,5,3,8,8,
+E,Notification service and templates,7,3,10,0,YES
+F,Email and SMS provider integrations,6,10,16,0,YES
+G,Consent preferences and opt-out,4,10,14,2,
+H,Observability and SLO dashboards,4,11,15,7,
+J,Legal and compliance review,5,14,19,3,
+I,Integration and load test,6,16,22,0,YES
+K,Pilot at 1 percent,7,22,29,0,YES
+L,Ramp to 10 then 50 then 100 percent,14,29,43,0,YES

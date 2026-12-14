@@ -1,0 +1,13 @@
+id,name,days,depends_on,owner
+A,Define event schema and contracts,3,,TPM + Platform
+B,Carrier webhook ingestion,8,A,Platform
+C,Idempotent event store and dedupe,6,A,Platform
+D,Lateness prediction rule v1,5,A,Data Science
+E,Notification service and templates,7,A,Notifications
+F,Email and SMS provider integrations,6,E,Notifications
+G,Consent preferences and opt-out,4,E,Notifications
+H,Observability and SLO dashboards,4,B|C,SRE
+I,Integration and load test,6,B|C|D|F|G,QA + Platform
+J,Legal and compliance review,5,G,Legal
+K,Pilot at 1 percent,7,H|I|J,TPM
+L,Ramp to 10 then 50 then 100 percent,14,K,TPM

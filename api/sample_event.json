@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "event_id": "evt_01JEXAMPLE0001",
+  "event_type": "shipment.eta_changed",
+  "occurred_at": "2026-12-14T15:04:05Z",
+  "source": "carrier_webhook",
+  "carrier": "ExampleCarrier",
+  "tracking_number": "EX123456789",
+  "order_id": "ord_1001",
+  "shipment_id": "shp_5001",
+  "status": "in_transit",
+  "eta": {
+    "previous": "2026-12-16T18:00:00Z",
+    "current": "2026-12-19T18:00:00Z",
+    "reason_code": "WEATHER_DELAY"
+  },
+  "location": {
+    "city": "Memphis",
+    "region": "TN",
+    "country": "US"
+  }
+}
