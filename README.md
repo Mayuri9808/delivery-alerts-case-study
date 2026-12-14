@@ -1,4 +1,4 @@
-# Delivery-delay notifications: TPM execution case study (Project 3)
+# Delivery-delay notifications: TPM execution case study 
 
 A technical program management case study for a fictional marketplace (Marketly): proactively notify customers when a shipment will be late. Everything is a design exercise. Durations, thresholds and owners are assumptions. The Olist baseline numbers are not filled in until you run the query on the real dataset.
 
